@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الشروط والأحكام — لمّة</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #C94F3A;
+    --bg: #F7F2EE;
+    --olive: #6B8E5A;
+    --dark: #2C2218;
+    --muted: #8A7B70;
+    --border: #E2D9D2;
+    --white: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+    line-height: 1.9;
+    font-size: 15px;
+  }
+
+  header {
+    background: var(--white);
+    border-bottom: 3px solid var(--primary);
+    padding: 24px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 16px rgba(201,79,58,0.08);
+  }
+
+  .logo {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: -0.5px;
+  }
+
+  .logo span {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 400;
+    display: block;
+    margin-top: -4px;
+  }
+
+  .badge {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+    padding: 6px 14px;
+    border-radius: 20px;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, var(--primary) 0%, #A83C29 100%);
+    color: var(--white);
+    padding: 64px 40px 56px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 240px; height: 240px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -40px;
+    width: 300px; height: 300px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .hero p {
+    font-size: 15px;
+    opacity: 0.85;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .hero .date {
+    margin-top: 20px;
+    font-size: 13px;
+    opacity: 0.65;
+  }
+
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  .intro-card {
+    background: var(--white);
+    border-right: 4px solid var(--olive);
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-bottom: 40px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  }
+
+  .intro-card p {
+    color: #4A3F38;
+    font-size: 15px;
+  }
+
+  .chapter {
+    margin-bottom: 48px;
+  }
+
+  .chapter-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .chapter-num {
+    background: var(--primary);
+    color: var(--white);
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .chapter-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--dark);
+  }
+
+  .section {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 8px rgba(0,0,0,0.04);
+    border: 1px solid var(--border);
+  }
+
+  .section h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--primary);
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--border);
+  }
+
+  .section h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--dark);
+    margin: 16px 0 8px;
+  }
+
+  .section p {
+    color: #4A3F38;
+    margin-bottom: 10px;
+    font-size: 14.5px;
+  }
+
+  .section ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .section ul li {
+    padding: 7px 0 7px 0;
+    padding-right: 20px;
+    position: relative;
+    color: #4A3F38;
+    font-size: 14.5px;
+    border-bottom: 1px solid #F5F0EC;
+  }
+
+  .section ul li:last-child { border-bottom: none; }
+
+  .section ul li::before {
+    content: '›';
+    position: absolute;
+    right: 0;
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 16px;
+    top: 6px;
+  }
+
+  .highlight-card {
+    background: linear-gradient(135deg, #FFF8F7 0%, #FEF2F0 100%);
+    border: 1px solid #F5D5D0;
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin: 16px 0;
+  }
+
+  .olive-card {
+    background: linear-gradient(135deg, #F5F8F3 0%, #EEF4EB 100%);
+    border: 1px solid #C8DEC0;
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin: 16px 0;
+    font-size: 14.5px;
+    color: #3A5030;
+    font-weight: 500;
+  }
+
+  .cancellation-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  .cancel-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: var(--bg);
+    border-radius: 10px;
+    padding: 16px;
+  }
+
+  .cancel-icon {
+    font-size: 22px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .cancel-text strong {
+    display: block;
+    font-size: 14px;
+    color: var(--dark);
+    margin-bottom: 4px;
+  }
+
+  .cancel-text span {
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  footer {
+    background: var(--dark);
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 32px 24px;
+    font-size: 13px;
+  }
+
+  footer strong {
+    color: var(--primary);
+  }
+
+  @media (max-width: 600px) {
+    header { padding: 16px 20px; }
+    .hero { padding: 48px 20px 40px; }
+    .hero h1 { font-size: 24px; }
+    .container { padding: 32px 16px 60px; }
+    .section { padding: 20px; }
+    .intro-card { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    لمّة
+    <span>منصة حجز خدمات التجمعات</span>
+  </div>
+  <div class="badge">2026</div>
+</header>
+
+<div class="hero">
+  <h1>الشروط والأحكام</h1>
+  <p>اتفاقية استخدام العملاء — منصة لمّة لحجز خدمات التجمعات في سلطنة عُمان</p>
+  <div class="date">آخر تحديث: 2026</div>
+</div>
+
+<div class="container">
+
+  <div class="intro-card">
+    <p>أهلاً بك في لمّة، منصتك الموثوقة لحجز خدمات التجمعات والفعاليات في سلطنة عُمان. صُمّمت لمّة لتوفّر عليك عناء البحث والمقارنة، وتربطك بمزودين موثوقين بضمان مالي كامل. باستخدامك للمنصة، فإنك توافق على هذه الشروط بالكامل.</p>
+  </div>
+
+  <!-- Chapter 1: Definitions -->
+  <div class="chapter">
+    <div class="chapter-header">
+      <div class="chapter-num">١</div>
+      <div class="chapter-title">تعريفات أساسية</div>
+    </div>
+    <div class="section">
+      <ul>
+        <li><strong>لمّة</strong> أو «المنصة» أو «نحن»: تطبيق وموقع لمّة وكل خدماته.</li>
+        <li><strong>العميل</strong> أو «أنت»: الشخص الذي يستخدم المنصة لحجز خدمة.</li>
+        <li><strong>المزود</strong>: الجهة أو الشخص الذي يقدّم الخدمة عبر المنصة.</li>
+        <li><strong>الخدمة</strong>: أي خدمة مقدمة من المزود ومحجوزة عبر المنصة.</li>
+        <li><strong>الحجز</strong>: الاتفاق المُبرَم بينك وبين المزود عبر المنصة.</li>
+        <li><strong>حساب الوساطة</strong>: الحساب الذي تُحفظ فيه أموالك حتى استلام الخدمة.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Chapter 2: Nature -->
+  <div class="chapter">
+    <div class="chapter-header">
+      <div class="chapter-num">٢</div>
+      <div class="chapter-title">طبيعة عمل لمّة</div>
+    </div>
+    <div class="section">
+      <h3>لمّة منصة وسيطة</h3>
+      <p>لمّة هي منصة إلكترونية وسيطة تربط بين العملاء والمزودين. نحن لا نقدّم الخدمات بأنفسنا، بل نُسهّل عملية الحجز والدفع والتواصل بين الطرفين.</p>
+      <p>المسؤولية المباشرة عن جودة الخدمة تقع على عاتق المزود. ومع ذلك، نحن نتدخل لحل النزاعات وحماية حقوقك المالية عبر نظام الوساطة المالية.</p>
+    </div>
+    <div class="section">
+      <h3>التزامنا تجاهك</h3>
+      <ul>
+        <li>التحقق من هوية كل مزود قبل قبوله على المنصة</li>
+        <li>حفظ أموالك في حساب وساطة آمن حتى استلام الخدمة بالكامل</li>
+        <li>توفير قناة دعم فني وحل النزاعات</li>
+        <li>استرداد أموالك وفق سياسة الإلغاء المنصوص عليها</li>
+        <li>حماية بياناتك الشخصية وفق سياسة الخصوصية</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Chapter 3: Account -->
+  <div class="chapter">
+    <div class="chapter-header">
+      <div class="chapter-num">٣</div>
+      <div class="chapter-title">الحساب الشخصي</div>
+    </div>
+    <div class="section">
+      <h3>شروط إنشاء الحساب</h3>
+      <ul>
+        <li>يجب أن يكون عمرك 18 عاماً فأكثر، أو أن تستخدم المنصة تحت إشراف ولي أمر</li>
+        <li>يجب أن تكون مقيماً في سلطنة عُمان</li>
+        <li>يجب تقديم بيانات صحيحة وحديثة (الاسم الكامل، رقم الهاتف، البريد الإلكتروني)</li>
+        <li>لكل شخص حق إنشاء حساب واحد فقط</li>
+      </ul>
+    </div>
+    <div class="section">
+      <h3>أمان حسابك</h3>
+      <p>أنت مسؤول عن الحفاظ على سرية كلمة المرور. أي عملية تتم من حسابك تُعتبر صادرة منك. في حال اشتباهك باختراق حسابك، أبلغنا فوراً عبر قنوات الدعم.</p>
+    </div>
+  </div>
+
+  <!-- Chapter 4: Booking & Payment -->
+  <div class="chapter">
+    <div class="chapter-header">
+      <div class="chapter-num">٤</div>
+      <div class="chapter-title">الحجز والدفع</div>
+    </div>
+    <div class="section">
+      <h3>آلية الحجز</h3>
+      <ul>
+        <li>اختر الخدمة والمزود من القائمة</li>
+        <li>حدد الموعد والموقع وعدد الضيوف</li>
+        <li>راجع السعر النهائي شاملاً جميع الرسوم</li>
+        <li>ادفع المبلغ كاملاً عبر بوابة الدفع الآمنة</li>
+      </ul>
+      <div class="olive-card">أموالك في أمان — يُحفظ المبلغ في حساب الوساطة ولا يُحوَّل للمزود إلا بعد إتمام الخدمة بنجاح.</div>
+    </div>
+    <div class="section">
+      <h3>الأسعار والرسوم</h3>
+      <p>الأسعار بالريال العُماني وشاملة لرسوم الخدمة. قد تُضاف رسوم توصيل حسب المنطقة، وتُعرض بوضوح قبل تأكيد الحجز. أي تعديل في الأسعار لا يؤثر على الحجوزات المؤكدة سابقاً.</p>
+    </div>
+    <div class="section">
+      <h3>وسائل الدفع المعتمدة</h3>
+      <p>ندعم الدفع عبر الحلول الإلكترونية لبنك مسقط، شاملةً بطاقات Visa، Mastercard، وبطاقات الخصم المحلية. جميع المعاملات مشفرة ولا تُحفظ بيانات بطاقتك على خوادمنا.</p>
+    </div>
+  </div>
+
+  <!-- Chapter 5: Cancellation -->
+  <div class="chapter">
+    <div class="chapter-header">
+      <div class="chapter-num">٥</div>
+      <div class="chapter-title">سياسة الإلغاء والاسترداد</div>
+    </div>
+    <div class="section">
+      <h3>عند إلغائك للحجز</h3>
+      <div class="cancellation-grid">
+        <div class="cancel-row">
+          <div class="cancel-icon">✅</div>
+          <div class="cancel-text">
+            <strong>إلغاء قبل 48 ساعة</strong>
+            <span>استرداد كامل 100% خلال 3-5 أيام عمل</span>
+          </div>
+        </div>
+        <div class="cancel-row">
+          <div class="cancel-icon">⚠️</div>
+          <div class="cancel-text">
+            <strong>إلغاء قبل 24 ساعة</strong>
+            <span>استرداد جزئي 50% — النصف الآخر تعويض للمزود</span>
+          </div>
+        </div>
+        <div class="cancel-row">
+          <div class="cancel-icon">❌</div>
+          <div class="cancel-text">
+            <strong>إلغاء أقل من 24 ساعة</strong>
+            <span>لا يحق الاسترداد — المزود حضّر المواد وخصّص الوقت</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="section">
+      <h3>عند إلغاء المزود</h3>
+      <ul>
+        <li>استرداد كامل 100% مهما كان الوقت المتبقي</li>
+        <li>توفير بدائل مماثلة بنفس المستوى أو أفضل إن توفرت</li>
+        <li>في الإلغاء المتأخر (أقل من 24 ساعة)، منح رصيد إضافي اعتذاراً</li>
+      </ul>
+    </div>
+    <div class="section">
+      <h3>الظروف القاهرة</h3>
+      <p>في الحالات الاستثنائية (كوارث طبيعية، طوارئ صحية، قرارات حكومية)، يتم استرداد المبلغ كاملاً للطرفين دون أي خصومات.</p>
+    </div>
+  </div>
+
+  <!-- Chapter 6: During Service -->
+  <div class="chapter">
+    <div class="chapter-header">
+      <div class="chapter-num">٦</div>
+      <div class="chapter-title">أثناء تقديم الخدمة</div>
+    </div>
+    <div class="section">
+      <h3>مسؤوليتك كعميل</h3>
+      <ul>
+        <li>توفير عنوان دقيق وأرقام تواصل صحيحة</li>
+        <li>استقبال المزود في الوقت المتفق عليه</li>
+        <li>توفير بيئة مناسبة (كهرباء، ماء، مساحة)</li>
+        <li>احترام المزود وموظفيه والامتناع عن أي سلوك مسيء</li>
+        <li>الالتزام بعدد الضيوف المحجوز له</li>
+      </ul>
+    </div>
+    <div class="section">
+      <h3>تأكيد إتمام الخدمة</h3>
+      <p>بعد انتهاء الخدمة، تتلقى إشعاراً لتأكيد الاستلام. لديك 24 ساعة لتأكيد الإتمام أو فتح بلاغ. في حال لم تتخذ أي إجراء خلال 24 ساعة، يُعتبر الحجز مكتملاً ويُحوَّل المبلغ للمزود.</p>
+    </div>
+  </div>
+
+  <!-- Chapter 7: Disputes -->
+  <div class="chapter">
+    <div class="chapter-header">
+      <div class="chapter-num">٧</div>
+      <div class="chapter-title">النزاعات وحل المشكلات</div>
+    </div>
+    <div class="section">
+      <h3>متى يحق لك فتح بلاغ</h3>
+      <ul>
+        <li>لم يحضر المزود في الموعد المتفق عليه</li>
+        <li>الخدمة المقدمة تختلف جوهرياً عما تم الإعلان عنه</li>
+        <li>مشكلة في جودة المواد أو السلامة الغذائية</li>
+        <li>سلوك غير لائق من المزود أو موظفيه</li>
+      </ul>
+    </div>
+    <div class="section">
+      <h3>آلية معالجة البلاغات</h3>
+      <ul>
+        <li>تواصل مع الدعم عبر واتساب الرسمي خلال 24 ساعة من موعد الخدمة</li>
+        <li>أرسل تفاصيل البلاغ مع الأدلة (صور، رسائل، تسجيلات)</li>
+        <li>يبدأ التحقيق خلال 48 ساعة عمل</li>
+        <li>القرار النهائي يصدر خلال 5 أيام عمل</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Chapter 8: Privacy -->
+  <div class="chapter">
+    <div class="chapter-header">
+      <div class="chapter-num">٨</div>
+      <div class="chapter-title">بياناتك وخصوصيتك</div>
+    </div>
+    <div class="section">
+      <h3>البيانات التي نجمعها</h3>
+      <ul>
+        <li>بيانات الحساب: الاسم، البريد، الهاتف</li>
+        <li>بيانات الحجز: المواعيد، المواقع، عدد الضيوف</li>
+        <li>بيانات الدفع: تُعالَج عبر Thawani ولا تُحفظ على خوادمنا</li>
+        <li>بيانات الاستخدام: لتحسين تجربتك على المنصة</li>
+      </ul>
+    </div>
+    <div class="section">
+      <h3>حقوقك</h3>
+      <ul>
+        <li>الاطلاع على بياناتك في أي وقت</li>
+        <li>طلب تعديل أي بيانات غير دقيقة</li>
+        <li>طلب حذف حسابك وبياناتك</li>
+        <li>الاعتراض على استخدام بياناتك لأغراض تسويقية</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Chapter 9: Prohibited -->
+  <div class="chapter">
+    <div class="chapter-header">
+      <div class="chapter-num">٩</div>
+      <div class="chapter-title">الاستخدامات المحظورة</div>
+    </div>
+    <div class="section">
+      <h3>ممنوع منعاً باتاً</h3>
+      <ul>
+        <li>استخدام المنصة لأي غرض غير قانوني أو مخالف للنظام العام</li>
+        <li>انتحال شخصية أي شخص أو جهة</li>
+        <li>محاولة اختراق المنصة أو الوصول لبيانات الآخرين</li>
+        <li>تجاوز نظام الدفع الرسمي والتواصل مع المزود خارج المنصة</li>
+        <li>نشر محتوى مسيء أو ينتهك حقوق الآخرين</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Chapter 10: Final -->
+  <div class="chapter">
+    <div class="chapter-header">
+      <div class="chapter-num">١٠</div>
+      <div class="chapter-title">أحكام ختامية</div>
+    </div>
+    <div class="section">
+      <h3>تعديل الشروط</h3>
+      <p>نحتفظ بحق تعديل هذه الشروط. أي تعديل جوهري سيُبلَّغ لك عبر البريد الإلكتروني وإشعار داخل التطبيق قبل 14 يوماً من سريانه.</p>
+    </div>
+    <div class="section">
+      <h3>القانون الواجب التطبيق</h3>
+      <p>تخضع هذه الاتفاقية لقوانين سلطنة عُمان، وتختص محاكم سلطنة عُمان بالنظر في أي نزاع ينشأ عنها.</p>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p><strong>لمّة</strong> — منصة حجز خدمات التجمعات في سلطنة عُمان</p>
+  <p style="margin-top:8px">شكراً لاختيارك لمّة. نسعى دائماً لجعل لحظاتك أجمل وأسهل.</p>
+</footer>
+
+</body>
+</html>
