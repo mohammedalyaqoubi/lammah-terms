@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>لمة — الرجوع للتطبيق</title>
+<style>
+  :root { color-scheme: light dark; --bg:#FAF8F5; --fg:#17161A; --muted:#6B655F; --primary:#C94F3A; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#17161A; --fg:#FAF8F5; --muted:#B8B1AA; } }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+         background:var(--bg); color:var(--fg); font-family:-apple-system, "Segoe UI", Tahoma, sans-serif;
+         text-align:center; padding:24px; box-sizing:border-box; }
+  .box { max-width:360px; }
+  h1 { font-size:20px; margin:0 0 8px; }
+  p { color:var(--muted); font-size:14px; line-height:1.6; margin:0 0 20px; }
+  a.btn { display:inline-block; background:var(--primary); color:#fff; text-decoration:none;
+          padding:14px 28px; border-radius:10px; font-weight:600; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>جاري الرجوع لتطبيق لمة…</h1>
+  <p>إذا ما انفتح التطبيق تلقائيًا، اضغط الزر.<br>Returning to the Lamma app — tap the button if it doesn't open.</p>
+  <a class="btn" id="open" href="lamma://booking/return">افتح التطبيق · Open app</a>
+</div>
+<script>
+// Payment return hop (Thawani success_url / cancel_url → native app).
+// Only known parameters are forwarded, each validated, so this page can't be
+// used to push arbitrary data into the app. The payment result itself is
+// never trusted from here: the app asks thawani-verify-session.
+(function () {
+  var src = new URLSearchParams(window.location.search);
+  var out = new URLSearchParams();
+  var uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  var status = src.get("status");
+  if (status === "success" || status === "cancel") out.set("status", status);
+  ["booking_id", "provider_id"].forEach(function (k) {
+    var v = src.get(k);
+    if (v && uuid.test(v)) out.set(k, v);
+  });
+  var target = "lamma://booking/return" + (out.toString() ? "?" + out.toString() : "");
+  document.getElementById("open").setAttribute("href", target);
+  window.location.replace(target);
+})();
+</script>
+</body>
+</html>
