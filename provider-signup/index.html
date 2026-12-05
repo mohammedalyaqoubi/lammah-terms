@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>لمة — إكمال تسجيل المزوّد</title>
+<style>
+  :root { color-scheme: light dark; --bg:#FAF8F5; --card:#FFFFFF; --fg:#17161A; --muted:#6B655F; --border:#E5DFD8; --primary:#C94F3A; --ok:#2E7D4F; --err:#B3261E; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#17161A; --card:#211F23; --fg:#FAF8F5; --muted:#B8B1AA; --border:#3A363C; } }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; background:var(--bg); color:var(--fg);
+         font-family:-apple-system, "Segoe UI", Tahoma, sans-serif; display:flex; justify-content:center; padding:24px 16px; }
+  .box { width:100%; max-width:400px; }
+  h1 { font-size:20px; margin:8px 0 4px; }
+  p { color:var(--muted); font-size:14px; line-height:1.7; margin:0 0 16px; }
+  .en { direction:ltr; text-align:left; font-size:12px; color:var(--muted); margin-top:-10px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:16px; }
+  label { display:block; font-size:13px; color:var(--muted); margin:0 0 6px; }
+  input[type=password] { width:100%; padding:12px; font-size:16px; border:1px solid var(--border); border-radius:10px;
+         background:var(--bg); color:var(--fg); direction:ltr; text-align:left; margin-bottom:12px; }
+  .check { display:flex; gap:8px; align-items:flex-start; font-size:13px; color:var(--fg); margin:4px 0 16px; }
+  .check a { color:var(--primary); }
+  button { width:100%; padding:14px; border:0; border-radius:10px; background:var(--primary); color:#fff; font-size:15px; font-weight:600; }
+  button[disabled] { opacity:.6; }
+  .msg { font-size:14px; line-height:1.7; padding:12px; border-radius:10px; margin-bottom:16px; display:none; }
+  .msg.err { display:block; background:rgba(179,38,30,.08); color:var(--err); }
+  .msg.ok { display:block; background:rgba(46,125,79,.1); color:var(--ok); }
+  .who { font-size:14px; } .who b { color:var(--fg); }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>إكمال تسجيل المزوّد</h1>
+  <p class="en">Finish your Lamma provider account</p>
+
+  <div id="msg" class="msg"></div>
+
+  <div id="loading"><p>جاري التحقق من الرابط…</p></div>
+
+  <form id="form" class="card" style="display:none" autocomplete="off">
+    <p class="who" id="who"></p>
+    <label for="pw">كلمة المرور (8 أحرف على الأقل) · Password (min 8)</label>
+    <input id="pw" type="password" minlength="8" required autocomplete="new-password">
+    <label for="pw2">تأكيد كلمة المرور · Confirm password</label>
+    <input id="pw2" type="password" minlength="8" required autocomplete="new-password">
+    <div class="check">
+      <input id="agree" type="checkbox">
+      <label for="agree" style="margin:0;color:inherit">أوافق على <a href="https://terms.lammah.website/" target="_blank" rel="noopener">الشروط والأحكام واتفاقية المزوّدين</a> · I agree to the terms</label>
+    </div>
+    <button id="submit" type="submit">إنشاء الحساب · Create account</button>
+  </form>
+
+  <div id="done" class="card" style="display:none">
+    <p style="color:var(--fg)"><b>تم إنشاء حسابك 🎉</b><br>سجّل دخولك في تطبيق لمة بإيميلك <b id="doneEmail"></b> وكلمة المرور اللي اخترتها. حسابك تحت المراجعة لين نفعّله.</p>
+    <p class="en" style="margin-top:0">Your account is ready. Sign in to the Lamma app with your email and the password you chose. Your profile is activated after review.</p>
+  </div>
+</div>
+<script>
+// Provider invitation sign-up (CONTEXT.md §52). Replaces event-service-hub's
+// /provider-signup page, which was tied to the old Supabase project.
+// Uses only the project's PUBLIC anon key — same key the mobile app ships with.
+(function () {
+  var SUPABASE_URL = "https://rtebewavrndwtasbjncl.supabase.co";
+  var ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ0ZWJld2F2cm5kd3Rhc2JqbmNsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYyNjUwNzAsImV4cCI6MjEwMTg0MTA3MH0.a7QG0NpMSUYF45g6lNujLJfVih0ZI_bn_cL3L_3TENk";
+  var headers = { "Content-Type": "application/json", apikey: ANON_KEY, Authorization: "Bearer " + ANON_KEY };
+  var token = new URLSearchParams(window.location.search).get("token") || "";
+  var $ = function (id) { return document.getElementById(id); };
+  function show(kind, text) { var m = $("msg"); m.className = "msg " + kind; m.innerHTML = text; }
+
+  // Keep the token out of the address bar/history once read.
+  if (window.location.search) window.history.replaceState(null, "", window.location.pathname);
+
+  if (!/^[A-Za-z0-9-]{10,128}$/.test(token)) {
+    $("loading").style.display = "none";
+    show("err", "الرابط غير صالح. اطلب رابطًا جديدًا من فريق لمة.<br><span dir='ltr'>Invalid link — ask the Lamma team for a new one.</span>");
+    return;
+  }
+
+  var email = "";
+  fetch(SUPABASE_URL + "/rest/v1/rpc/validate_invitation_token", { method: "POST", headers: headers, body: JSON.stringify({ p_token: token }) })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      $("loading").style.display = "none";
+      if (!d || !d.valid) {
+        show("err", "رابط الدعوة غير صالح أو منتهي الصلاحية (صالح 7 أيام). اطلب رابطًا جديدًا.<br><span dir='ltr'>This invitation is invalid or expired (valid 7 days).</span>");
+        return;
+      }
+      email = d.email || "";
+      var who = $("who");
+      who.textContent = "";
+      who.appendChild(document.createTextNode("مرحبًا " + (d.full_name || "") + " — "));
+      var b = document.createElement("b"); b.textContent = d.business_name || ""; who.appendChild(b);
+      who.appendChild(document.createElement("br"));
+      who.appendChild(document.createTextNode("الإيميل: " + email));
+      $("form").style.display = "block";
+    })
+    .catch(function () {
+      $("loading").style.display = "none";
+      show("err", "تعذّر الاتصال. حاول مرة ثانية.<br><span dir='ltr'>Couldn't connect — please try again.</span>");
+    });
+
+  $("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var pw = $("pw").value, pw2 = $("pw2").value;
+    if (pw.length < 8) return show("err", "كلمة المرور لازم تكون 8 أحرف على الأقل.");
+    if (pw !== pw2) return show("err", "كلمتا المرور غير متطابقتين.");
+    if (!$("agree").checked) return show("err", "لازم توافق على الشروط والأحكام.");
+    $("submit").disabled = true;
+    fetch(SUPABASE_URL + "/functions/v1/complete-provider-signup", { method: "POST", headers: headers, body: JSON.stringify({ token: token, password: pw }) })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        if (!res.ok || !res.d || !res.d.success) {
+          $("submit").disabled = false;
+          var t = document.createElement("span"); t.textContent = (res.d && res.d.error) || "حدث خطأ، حاول لاحقًا.";
+          var m = $("msg"); m.className = "msg err"; m.textContent = ""; m.appendChild(t);
+          return;
+        }
+        $("form").style.display = "none";
+        $("msg").className = "msg";
+        $("doneEmail").textContent = email;
+        $("done").style.display = "block";
+      })
+      .catch(function () { $("submit").disabled = false; show("err", "تعذّر الاتصال. حاول مرة ثانية."); });
+  });
+})();
+</script>
+</body>
+</html>
