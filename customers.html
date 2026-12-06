@@ -113,6 +113,12 @@
   .cancel-pct { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
   .green { color: #2E7D32; }
   .orange { color: #E65100; }
+  .red { color: #C62828; }
+  .policy-card { text-align: right; }
+  .policy-card-title { font-weight: 700; color: var(--dark); margin-bottom: 8px; font-size: 14px; }
+  .policy-default { font-weight: 400; color: var(--mid); font-size: 11px; }
+  .policy-card ul { margin: 0; padding-inline-start: 18px; font-size: 12px; color: var(--mid); line-height: 1.8; }
+  .policy-card ul li span { font-weight: 700; }
 
   .highlight {
     background: var(--white); border: 1px solid var(--border);
@@ -228,40 +234,68 @@
       <div class="section-num">٤</div>
       <div class="section-title">سياسة الإلغاء والاسترداد</div>
     </div>
+    <p>لكل مزوّد سياسة إلغاء يختارها من ثلاث سياسات جاهزة، وتظهر لك في صفحة المزوّد، وفي خطوة الحجز قبل الدفع، وفي تأكيد الحجز. السياسة اللي تنطبق على حجزك هي السياسة المعروضة وقت إنشاء الحجز، وما تتأثر لو غيّر المزوّد سياسته بعدها.</p>
     <div class="cancel-grid">
-      <div class="cancel-card">
-        <div class="cancel-icon">✅</div>
-        <div class="cancel-pct green">100%</div>
-        <div class="cancel-time">قبل 72 ساعة أو أكثر</div>
-        <div class="cancel-result">استرداد كامل خلال 5 أيام عمل</div>
+      <div class="cancel-card policy-card">
+        <div class="policy-card-title">مرنة</div>
+        <ul>
+          <li><span class="green">100%</span> — قبل 24 ساعة أو أكثر</li>
+          <li><span class="orange">50%</span> — أقل من 24 ساعة</li>
+        </ul>
       </div>
-      <div class="cancel-card">
-        <div class="cancel-icon">⚠️</div>
-        <div class="cancel-pct orange">جزئي</div>
-        <div class="cancel-time">أقل من 72 ساعة</div>
-        <div class="cancel-result">يحدده المزود وفق التجهيزات المنفذة</div>
+      <div class="cancel-card policy-card">
+        <div class="policy-card-title">متوسطة <span class="policy-default">(الافتراضية)</span></div>
+        <ul>
+          <li><span class="green">100%</span> — قبل 48 ساعة أو أكثر</li>
+          <li><span class="orange">50%</span> — من 24 إلى أقل من 48 ساعة</li>
+          <li><span class="red">0%</span> — أقل من 24 ساعة</li>
+        </ul>
       </div>
-      <div class="cancel-card">
-        <div class="cancel-icon">🔄</div>
-        <div class="cancel-pct green">100%</div>
-        <div class="cancel-time">إلغاء من المزود</div>
-        <div class="cancel-result">استرداد كامل خلال 3 أيام عمل</div>
+      <div class="cancel-card policy-card">
+        <div class="policy-card-title">صارمة</div>
+        <ul>
+          <li><span class="green">100%</span> — قبل 7 أيام أو أكثر</li>
+          <li><span class="orange">50%</span> — من يومين إلى أقل من 7 أيام</li>
+          <li><span class="red">0%</span> — أقل من 48 ساعة</li>
+        </ul>
       </div>
     </div>
     <div class="subsection">
-      <div class="subsection-title">إلغاء خلال أقل من 72 ساعة</div>
+      <div class="subsection-title">مبلغ الاسترداد عند إلغائك</div>
       <ul>
-        <li>تُحدَّد قيمة الاسترداد من قِبل المزود وفقاً لحالة الطلب والتجهيزات المنفذة فعلياً</li>
-        <li>يلتزم المزود بتوضيح سياسة الإلغاء الخاصة به بشكل مسبق في صفحة خدمته</li>
-        <li>يُبلَّغ العميل بمبلغ الاسترداد المستحق خلال 24 ساعة من طلب الإلغاء</li>
+        <li>يُحسب الوقت من لحظة طلب الإلغاء إلى موعد بداية الخدمة (بتوقيت عُمان)</li>
+        <li>تُطبَّق النسبة على قيمة الخدمة، ويُسترد مبلغ تأمين المعدات (إن وُجد) كاملًا، ولا تُسترد رسوم المنصة (إن وُجدت) عند إلغائك</li>
       </ul>
     </div>
     <div class="subsection">
-      <div class="subsection-title">إلغاء من قِبل المزود</div>
+      <div class="subsection-title">إلغاء المزوّد</div>
       <ul>
-        <li>يحصل العميل تلقائياً على استرداد كامل 100% من المبلغ المدفوع</li>
-        <li>تُعاد المبالغ خلال 3 أيام عمل</li>
-        <li>يؤثر ذلك على تقييم المزود داخل المنصة وقد يُعلَّق حسابه مؤقتاً في حال التكرار</li>
+        <li>إذا ألغى المزوّد الحجز لأي سبب، تسترد 100% من المبلغ المدفوع شاملًا رسوم المنصة (إن وُجدت)، بغض النظر عن سياسته</li>
+      </ul>
+    </div>
+    <div class="subsection">
+      <div class="subsection-title">الظروف القاهرة</div>
+      <ul>
+        <li>في الظروف القاهرة (مثل الكوارث الطبيعية أو القرارات الرسمية التي تمنع إقامة الفعالية) يُسترد المبلغ كاملًا لك شاملًا رسوم المنصة (إن وُجدت)، بغض النظر عن السياسة. تراجع لمة الطلب وتحدد انطباق هذا البند</li>
+      </ul>
+    </div>
+    <div class="subsection">
+      <div class="subsection-title">الشروط الإضافية للمزوّد</div>
+      <ul>
+        <li>قد يضيف المزوّد شروطًا تشغيلية (مثل تجهيز مكان مغطّى أو مصدر كهرباء). هذه الشروط تنظيمية فقط، ولا تغيّر مبلغ الاسترداد المحدد أعلاه</li>
+      </ul>
+    </div>
+    <div class="subsection">
+      <div class="subsection-title">طريقة الإلغاء وإرجاع المبلغ</div>
+      <ul>
+        <li>الإلغاء يتم بالتواصل مع فريق لمة عبر واتساب من صفحة «حجوزاتي»، ولا يمكن الإلغاء بعد بدء موعد الحجز</li>
+        <li>نبدأ إجراء الاسترداد إلى وسيلة الدفع الأصلية خلال 5 أيام عمل من تأكيد الإلغاء (و3 أيام عمل عند إلغاء المزوّد)، وقد يتأخر ظهور المبلغ في حسابك حسب البنك</li>
+      </ul>
+    </div>
+    <div class="subsection">
+      <div class="subsection-title">الحجز غير المكتمل الدفع</div>
+      <ul>
+        <li>الحجز اللي ما اكتمل دفعه يُلغى تلقائيًا، وما يترتب عليه أي مبلغ</li>
       </ul>
     </div>
   </div>
